@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Bittu 🎀</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#ffe0ed,#f8c5dc,#e9d5ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: #873c62;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 7s linear infinite;
+  opacity: .6;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  width: 90%;
+  max-width: 420px;
+  background: rgba(255,255,255,.82);
+  padding: 30px 23px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 12px 40px #b56b9250;
+  border: 2px solid white;
+  animation: appear 1s ease;
+  margin: 25px 0;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  color: #d44f89;
+  margin-bottom: 15px;
+}
+
+p {
+  line-height: 1.7;
+  margin: 13px 0;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #f3b2d0;
+  border-radius: 15px;
+  outline: none;
+  text-align: center;
+  font-size: 16px;
+  margin: 18px 0 12px;
+}
+
+button {
+  border: none;
+  padding: 13px 23px;
+  border-radius: 30px;
+  background: #e66b9e;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 8px;
+  box-shadow: 0 5px 15px #e66b9e40;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  background: #cc4d85;
+}
+
+#error {
+  color: #d44f89;
+  font-size: 14px;
+}
+
+#card {
+  display: none;
+}
+
+.ribbon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.message {
+  background: #fff0f6;
+  border-radius: 18px;
+  padding: 17px;
+  margin: 18px 0;
+  line-height: 1.8;
+}
+
+.sorry {
+  font-size: 21px;
+  color: #db4d8b;
+  font-weight: bold;
+  line-height: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+#finalMessage {
+  margin-top: 20px;
+  background: #ffe6f0;
+  border-radius: 18px;
+  padding: 18px;
+  animation: appear .8s ease;
+}
+
+.small {
+  font-size: 13px;
+  color: #a45d7c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="lock">
+  <div class="ribbon">🎀💌</div>
+  <h1>Hey Bittu!</h1>
+  <p>Someone has a little surprise for you...</p>
+  <p>But first, enter the secret password! 🥺</p>
+
+  <input type="password" id="password"
+  placeholder="Enter password 🎀">
+
+  <button onclick="unlock()">Open My Card 💗</button>
+  <p id="error"></p>
+  <p class="small">Made with a little regret and lots of sincerity ♡</p>
+</div>
+
+<div class="container" id="card">
+
+  <div class="ribbon">💌🎀</div>
+  <h1>I'm Really Sorry!</h1>
+
+  <p>Hey Bittu... 🥺</p>
+
+  <div class="message">
+    Mujhe pata hai tum mujhse naraz ho,<br>
+    aur shayad meri wajah se tumhe bura bhi laga.<br><br>
+    But trust me, mera intention tumhe hurt
+    karne ka bilkul nahi tha.
+  </div>
+
+  <h2>🥺 Ek baat kahun?</h2>
+
+  <p>
+    Galti meri thi, main maanta hoon.<br>
+    Main galat tha aur mujhe apni galti ka ehsaas hai.
+  </p>
+
+  <div class="message">
+    I am sorry for my mistake.<br>
+    Please meri ye galti bhool jao.<br>
+    Main koshish karunga ki aage se aisa dobara na ho.
+  </div>
+
+  <div class="sorry">
+    Sorry Bittu 🥺<br>
+    Sorry 🎀<br>
+    Sorry ❤️<br>
+    Sorry Yaar! 💗<br>
+    Sorry... Sorry... Sorry...
+  </div>
+
+  <div class="message">
+    I don't want to lose a good friend
+    because of one mistake.<br><br>
+
+    Can we be good friends again? 🥹
+  </div>
+
+  <h2>One Last Thing... 💗</h2>
+
+  <p>
+    Main tumse ye expect nahi karunga ki
+    tum turant sab bhool jao.<br><br>
+
+    Bas itna chahta hoon ki jab tumhara mann ho,
+    hum phir se pehle ki tarah baat kar sakein.
+  </p>
+
+  <button onclick="forgive()">Can You Forgive Me? 🥺</button>
+
+  <div id="finalMessage" class="hidden">
+    <div class="ribbon">🧸🎀💗</div>
+    <h2>Thank You Bittu!</h2>
+    <p>
+      Tumhara gussa apni jagah sahi hai.<br>
+      Thank you meri baat padhne ke liye.<br><br>
+      No more excuses, just a genuine apology
+      and a promise to do better. ❤️
+    </p>
+    <h2>Sorry Once Again! 💌</h2>
+  </div>
+
+  <p class="small">A little sorry card, made with sincerity ♡</p>
+</div>
+
+<script>
+function unlock() {
+  const pass = document.getElementById("password").value;
+
+  if(pass === "bittu 🎀 sorry") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("card").style.display = "block";
+  } else {
+    document.getElementById("error").innerText =
+      "Wrong password! Try again 🥺";
+  }
+}
+
+function forgive() {
+  document.getElementById("finalMessage").classList.remove("hidden");
+  document.getElementById("finalMessage").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+// Floating hearts
+const symbols = ["💗","💕","🎀","💖","🌸"];
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15+Math.random()*20) + "px";
+  heart.style.animationDuration = (5+Math.random()*5) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}, 650);
+</script>
+
+</body>
+</html>
